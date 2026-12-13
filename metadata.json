@@ -1,0 +1,6 @@
+{
+  "name": "TermGrid",
+  "description": "Academic curricular plan compiler and Excel workbook exporter for semester timetables, syllabi, and leave calendars.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

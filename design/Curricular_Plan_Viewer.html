@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TermGrid — Curricular Plan Viewer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b5d1421b01342a3f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-success': '#15803D',
+        'light-warning': '#B45309',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#876D67',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59F',
+        'dark-success': '#2F8E53',
+        'dark-warning': '#BD6725',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-gutter-xl">
+
+    <!-- Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">TermGrid</h1>
+          <p data-design-text-token="body-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">AY 2026–27 · Odd Sem</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs bg-light-surface-container text-light-on-surface rounded-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-block w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">CS Dept</span>
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Academic calendar settings" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-section pb-24">
+
+      <!-- Page Heading & Semester Selector -->
+      <section aria-label="Plan viewer header" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Curricular Plan</h2>
+          <span id="workbook-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">64 rows · .xlsx</span>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Semester selector" class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container p-gutter-xs rounded">
+            <button role="tab" id="tab-sem1" data-sem="sem1" aria-selected="true" aria-controls="panel-plan" tabindex="0" type="button" class="sem-tab bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sem 1</span>
+            </button>
+            <button role="tab" id="tab-sem3" data-sem="sem3" aria-selected="false" aria-controls="panel-plan" tabindex="-1" type="button" class="sem-tab text-light-on-surface-variant hover:text-light-on-surface rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sem 3</span>
+            </button>
+            <button role="tab" id="tab-sem5" data-sem="sem5" aria-selected="false" aria-controls="panel-plan" tabindex="-1" type="button" class="sem-tab text-light-on-surface-variant hover:text-light-on-surface rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sem 5</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="panel-plan" role="tabpanel" aria-labelledby="tab-sem1" class="flex flex-col gap-section">
+
+        <!-- Workbook File Summary Bar -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <p id="plan-filename" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Sem1_Curricular_Plan_2026.xlsx</p>
+              <p id="plan-filemeta" data-design-text-token="body-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Sheet 1: Schedule · Sheet 2: Units</p>
+            </div>
+          </div>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-light-secondary-container text-light-on-secondary-container rounded-sm px-gutter-sm py-gutter-xs shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Compiled</span>
+          </span>
+        </article>
+
+        <!-- Slot Type Filter Strip -->
+        <section aria-label="Filter schedule rows" class="flex items-center gap-gutter-xs overflow-x-auto">
+          <button type="button" data-filter="all" class="filter-chip bg-light-primary text-light-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">All Slots</span>
+          </button>
+          <button type="button" data-filter="theory" class="filter-chip bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Theory</span>
+          </button>
+          <button type="button" data-filter="lab" class="filter-chip bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Practical</span>
+          </button>
+          <button type="button" data-filter="holiday" class="filter-chip bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Leaves Skipped</span>
+          </button>
+        </section>
+
+        <!-- Generated Excel Schedule Preview -->
+        <section aria-label="Generated schedule rows" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Excel Row Preview</h3>
+            <span id="row-count-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 5 of 64</span>
+          </div>
+
+          <div id="schedule-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Unit Allocation Summary -->
+        <section aria-label="Unit allocation" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Syllabus Coverage</h3>
+            <span id="coverage-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums">100% mapped</span>
+          </div>
+          <div id="unit-bars" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Unit 1 · Problem Solving</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10 / 10 hrs</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Unit 2 · Control &amp; Logic</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 / 12 hrs</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Unit 3 · Arrays &amp; Functions</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14 / 14 hrs</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Export Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="export-xlsx-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded px-gutter-lg py-gutter-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Export .xlsx</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="share-xlsx-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded px-gutter-md py-gutter-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span>
+          </button>
+        </div>
+
+        <p id="export-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary text-center">
+          Prepared Sem1_Curricular_Plan_2026.xlsx for export.
+        </p>
+
+      </div>
+    </main>
+
+    <!-- Bottom App Navigation (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="#hub" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hub</span>
+      </a>
+      <a href="#inputs" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inputs</span>
+      </a>
+      <a href="#plan" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">table_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Plan</span>
+      </a>
+      <a href="#exports" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Exports</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var plans = {
+        sem1: {
+          badge: '64 rows · .xlsx',
+          filename: 'Sem1_Curricular_Plan_2026.xlsx',
+          meta: 'Sheet 1: Schedule · Sheet 2: Units',
+          coverage: '100% mapped',
+          total: 64,
+          rows: [
+            { idx: '01', date: '11 Aug', day: 'Tue · P-IV', time: '15:00–15:45', type: 'theory', typeLabel: 'Theory', topic: 'U1 · Algorithms & Flowcharts' },
+            { idx: '02', date: '12 Aug', day: 'Wed · P-IV', time: '15:00–15:45', type: 'theory', typeLabel: 'Theory', topic: 'U1 · Pseudocode & Complexity' },
+            { idx: '03', date: '14 Aug', day: 'Fri · P-V–VI', time: '15:45–17:15', type: 'lab', typeLabel: 'Practical', topic: 'Lab 1 · C Toolchain & Basic I/O' },
+            { idx: '--', date: '15 Aug', day: 'Sat · All', time: 'Holiday', type: 'holiday', typeLabel: 'Skipped', topic: 'Independence Day (Leave Calendar)' },
+            { idx: '04', date: '18 Aug', day: 'Tue · P-IV', time: '15:00–15:45', type: 'theory', typeLabel: 'Theory', topic: 'U2 · Operators & Branching' }
+          ]
+        },
+        sem3: {
+          badge: '104 rows · .xlsx',
+          filename: 'Sem3_Curricular_Plan_2026.xlsx',
+          meta: 'Sheet 1: Schedule · Sheet 2: Units',
+          coverage: '88% mapped',
+          total: 104,
+          rows: [
+            { idx: '01', date: '11 Aug', day: 'Tue · P-II–III', time: '13:25–14:55', type: 'theory', typeLabel: 'Theory', topic: 'U1 · Linked Lists & Pointers' },
+            { idx: '02', date: '11 Aug', day: 'Tue · P-V–VI', time: '15:45–17:15', type: 'lab', typeLabel: 'Practical', topic: 'Lab 1 · Singly Linked List Ops' },
+            { idx: '03', date: '12 Aug', day: 'Wed · P-II–III', time: '13:25–14:55', type: 'theory', typeLabel: 'Theory', topic: 'U1 · Stacks & Queue ADTs' },
+            { idx: '--', date: '02 Oct', day: 'Fri · All', time: 'Holiday', type: 'holiday', typeLabel: 'Skipped', topic: 'Gandhi Jayanti (Leave Calendar)' },
+            { idx: '04', date: '13 Aug', day: 'Thu · P-II–III', time: '13:25–14:55', type: 'theory', typeLabel: 'Theory', topic: 'U2 · Binary Trees & Traversals' }
+          ]
+        },
+        sem5: {
+          badge: '104 rows · .xlsx',
+          filename: 'Sem5_Curricular_Plan_2026.xlsx',
+          meta: 'Awaiting Sem 5 Syllabus',
+          coverage: 'Draft slots',
+          total: 104,
+          rows: [
+            { idx: '01', date: '10 Aug', day: 'Mon · P-II–IV', time: '13:25–15:45', type: 'theory', typeLabel: 'Theory', topic: 'Slot Ready · Map Sem 5 Unit 1' },
+            { idx: '02', date: '13 Aug', day: 'Thu · P-IV', time: '15:00–15:45', type: 'theory', typeLabel: 'Theory', topic: 'Slot Ready · Map Sem 5 Unit 1' },
+            { idx: '03', date: '13 Aug', day: 'Thu · P-V–VI', time: '15:45–17:15', type: 'lab', typeLabel: 'Practical', topic: 'Lab Slot Ready · Assign Practical' },
+            { idx: '--', date: '15 Aug', day: 'Sat · All', time: 'Holiday', type: 'holiday', typeLabel: 'Skipped', topic: 'Independence Day (Leave Calendar)' }
+          ]
+        }
+      };
+
+      var currentSem = 'sem1';
+      var currentFilter = 'all';
+      var tabs = document.querySelectorAll('.sem-tab');
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var listEl = document.getElementById('schedule-list');
+      var feedbackEl = document.getElementById('export-feedback');
+
+      function badgeStyle(type) {
+        if (type === 'lab') return 'bg-light-secondary-container text-light-on-secondary-container';
+        if (type === 'holiday') return 'bg-light-surface-variant text-light-on-surface-variant';
+        return 'bg-light-surface-container text-light-on-surface';
+      }
+
+      function render() {
+        var p = plans[currentSem];
+        document.getElementById('workbook-badge').textContent = p.badge;
+        document.getElementById('plan-filename').textContent = p.filename;
+        document.getElementById('plan-filemeta').textContent = p.meta;
+        document.getElementById('coverage-badge').textContent = p.coverage;
+
+        var filtered = p.rows.filter(function (r) {
+          return currentFilter === 'all' || r.type === currentFilter;
+        });
+
+        document.getElementById('row-count-label').textContent = 'Showing ' + filtered.length + ' of ' + p.total;
+        listEl.innerHTML = '';
+
+        filtered.forEach(function (r) {
+          var card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs';
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm">' +
+              '<div class="flex items-center gap-gutter-sm min-w-0">' +
+                '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#' + r.idx + '</span>' +
+                '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + r.date + '</span>' +
+                '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + r.day + '</span>' +
+              '</div>' +
+              '<span class="inline-flex items-center rounded-sm px-gutter-sm py-gutter-xs ' + badgeStyle(r.type) + '">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + r.typeLabel + '</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="flex items-baseline justify-between gap-gutter-sm">' +
+              '<p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">' + r.topic + '</p>' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0">' + r.time + '</span>' +
+            '</div>';
+          listEl.appendChild(card);
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          currentSem = t.getAttribute('data-sem');
+          tabs.forEach(function (btn) {
+            var active = btn === t;
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            btn.setAttribute('tabindex', active ? '0' : '-1');
+            btn.className = active
+              ? 'sem-tab bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change'
+              : 'sem-tab text-light-on-surface-variant hover:text-light-on-surface rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change';
+          });
+          feedbackEl.hidden = true;
+          render();
+        });
+      });
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentFilter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            var active = c === chip;
+            c.className = active
+              ? 'filter-chip bg-light-primary text-light-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change'
+              : 'filter-chip bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change ease-state-change';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('export-xlsx-btn').addEventListener('click', function () {
+        feedbackEl.textContent = 'Exported ' + plans[currentSem].filename + ' (' + plans[currentSem].total + ' rows).';
+        feedbackEl.hidden = false;
+      });
+
+      document.getElementById('share-xlsx-btn').addEventListener('click', function () {
+        feedbackEl.textContent = 'Ready to share ' + plans[currentSem].filename + '.';
+        feedbackEl.hidden = false;
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

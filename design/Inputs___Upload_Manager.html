@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TermGrid — Inputs &amp; Upload Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b5d1421b01342a3f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-success': '#15803D',
+        'light-warning': '#B45309',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#876D67',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59F',
+        'dark-success': '#2F8E53',
+        'dark-warning': '#BD6725',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-gutter-xl">
+
+    <!-- Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">TermGrid</h1>
+          <p data-design-text-token="body-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">AY 2026–27 · Odd Sem</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs bg-light-surface-container text-light-on-surface rounded-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-block w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">CS Dept</span>
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Academic calendar settings" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-section pb-24">
+
+      <!-- Page Heading & Semester Filter -->
+      <section aria-label="Inputs header" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Inputs &amp; Uploads</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 sources</span>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Semester selector" class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container p-gutter-xs rounded">
+            <button role="tab" id="tab-sem1" data-sem="sem1" aria-selected="true" aria-controls="panel-inputs" tabindex="0" type="button" class="sem-tab bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sem 1</span>
+            </button>
+            <button role="tab" id="tab-sem3" data-sem="sem3" aria-selected="false" aria-controls="panel-inputs" tabindex="-1" type="button" class="sem-tab text-light-on-surface-variant hover:text-light-on-surface rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sem 3</span>
+            </button>
+            <button role="tab" id="tab-sem5" data-sem="sem5" aria-selected="false" aria-controls="panel-inputs" tabindex="-1" type="button" class="sem-tab text-light-on-surface-variant hover:text-light-on-surface rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sem 5</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="panel-inputs" role="tabpanel" aria-labelledby="tab-sem1" class="flex flex-col gap-section">
+
+        <!-- 1. Syllabus Upload Section -->
+        <section aria-label="Syllabus upload" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Syllabus</h3>
+              <!-- COMPONENT: badge-success -->
+              <span id="syl-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-light-secondary-container text-light-on-secondary-container rounded-sm px-gutter-sm py-gutter-xs">
+                <span id="syl-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">.pdf · .docx · .xlsx</span>
+          </div>
+
+          <!-- Upload Dropzone -->
+          <label for="syllabus-file-input" class="bg-light-surface-container-low border border-dashed border-light-outline hover:bg-light-surface-container rounded-md p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span id="syl-drop-title" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Replace Syllabus File</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Auto-extracts units, topics &amp; hours</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">Browse</span>
+            <input id="syllabus-file-input" type="file" accept=".pdf,.docx,.xlsx" class="sr-only">
+          </label>
+
+          <!-- Uploaded Syllabus File Card -->
+          <article id="syl-file-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <p id="syl-file-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">CS-101_Syllabus_2026.pdf</p>
+                  <p id="syl-file-meta" data-design-text-token="body-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5 Units · 24 Topics · 45 Hrs</p>
+                </div>
+              </div>
+              <button id="syl-remove-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Remove syllabus file" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:text-light-error rounded transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+
+            <div id="syl-unit-pills" class="flex flex-wrap gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-mono text-mono-sm bg-light-surface-container text-light-on-surface rounded-sm px-gutter-sm py-gutter-xs">U1: Intro (8h)</span>
+              <span data-design-text-token="label-sm" class="font-mono text-mono-sm bg-light-surface-container text-light-on-surface rounded-sm px-gutter-sm py-gutter-xs">U2: Logic (10h)</span>
+              <span data-design-text-token="label-sm" class="font-mono text-mono-sm bg-light-surface-container text-light-on-surface rounded-sm px-gutter-sm py-gutter-xs">U3: Arrays (9h)</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 2. Leave Calendar Upload Section -->
+        <section aria-label="Leave calendar upload" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Leave Calendar</h3>
+              <!-- COMPONENT: badge-success -->
+              <span id="cal-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-light-secondary-container text-light-on-secondary-container rounded-sm px-gutter-sm py-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+              </span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">.xlsx · .ics · .csv</span>
+          </div>
+
+          <!-- Leave Calendar Dropzone -->
+          <label for="leave-file-input" class="bg-light-surface-container-low border border-dashed border-light-outline hover:bg-light-surface-container rounded-md p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_busy</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Upload Leave Calendar</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Holidays, exam days &amp; faculty leave</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">Browse</span>
+            <input id="leave-file-input" type="file" accept=".xlsx,.ics,.csv" class="sr-only">
+          </label>
+
+          <!-- Loaded Leave Calendar Summary & Quick-Add -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col min-w-0">
+                <p id="cal-file-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">AY_2026-27_Leave_Calendar.xlsx</p>
+                <p id="cal-file-meta" data-design-text-token="body-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14 excluded dates · Odd Sem</p>
+              </div>
+              <button id="add-leave-toggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container rounded px-gutter-sm py-gutter-xs shrink-0 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Date</span>
+              </button>
+            </div>
+
+            <!-- Quick Add Leave Date Row (toggled) -->
+            <div id="add-leave-form" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex items-center gap-gutter-sm">
+              <input id="leave-date-input" type="date" value="2026-09-14" aria-label="Leave date" class="flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+              <button id="confirm-leave-btn" type="button" class="bg-light-primary text-light-on-primary rounded-sm px-gutter-md py-gutter-xs font-label text-label-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Save</span>
+              </button>
+            </div>
+
+            <!-- Upcoming Excluded Dates -->
+            <ul id="leave-dates-list" class="flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-sm">
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">15 Aug 2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Independence Day</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">02 Oct 2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gandhi Jayanti</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">20 Oct 2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mid-Sem Break</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- 3. Linked Time Table (Compact Reference) -->
+        <section aria-label="Linked timetable" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Time Table</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Linked</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-9 h-9 rounded bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_view_week</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Time-Tables (2026-27).xlsx</p>
+                <p id="tt-sheet-meta" data-design-text-token="body-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Sheet: Semester 1 · 5 slots/wk</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary shrink-0">Change</span>
+          </div>
+        </section>
+
+        <!-- Primary Action: Compile Excel Plan -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="compile-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-45 disabled:cursor-not-allowed rounded px-gutter-lg py-gutter-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span>
+          <span id="compile-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Generate Sem 1 Plan (.xlsx)</span>
+        </button>
+
+        <p id="compile-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary text-center">
+          Inputs synced. Ready to export Curricular Plan (.xlsx).
+        </p>
+
+      </div>
+    </main>
+
+    <!-- Bottom App Navigation (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="#hub" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Hub</span>
+      </a>
+      <a href="#inputs" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inputs</span>
+      </a>
+      <a href="#plan" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Plan</span>
+      </a>
+      <a href="#exports" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Exports</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var semState = {
+        sem1: {
+          status: 'Ready',
+          badgeClass: 'bg-light-secondary-container text-light-on-secondary-container',
+          dropTitle: 'Replace Syllabus File',
+          hasFile: true,
+          fileName: 'CS-101_Syllabus_2026.pdf',
+          fileMeta: '5 Units · 24 Topics · 45 Hrs',
+          units: ['U1: Intro (8h)', 'U2: Logic (10h)', 'U3: Arrays (9h)'],
+          ttMeta: 'Sheet: Semester 1 · 5 slots/wk',
+          cta: 'Generate Sem 1 Plan (.xlsx)',
+          disabled: false
+        },
+        sem3: {
+          status: 'Needs Review',
+          badgeClass: 'bg-light-surface-variant text-light-on-surface-variant',
+          dropTitle: 'Replace Syllabus File',
+          hasFile: true,
+          fileName: 'CS-301_DataStructures.docx',
+          fileMeta: '4 of 5 Units mapped · 52 Hrs',
+          units: ['U1: Lists (10h)', 'U2: Trees (14h)', 'U3: Graphs (12h)'],
+          ttMeta: 'Sheet: Semester 3 · 10 slots/wk',
+          cta: 'Generate Sem 3 Plan (.xlsx)',
+          disabled: false
+        },
+        sem5: {
+          status: 'Missing',
+          badgeClass: 'bg-light-error-container text-light-on-error-container',
+          dropTitle: 'Upload Sem 5 Syllabus',
+          hasFile: false,
+          fileName: '',
+          fileMeta: '',
+          units: [],
+          ttMeta: 'Sheet: Semester 5 · 10 slots/wk',
+          cta: 'Upload Syllabus to Generate',
+          disabled: true
+        }
+      };
+
+      var currentSem = 'sem1';
+      var tabs = document.querySelectorAll('.sem-tab');
+      var panel = document.getElementById('panel-inputs');
+      var compileBtn = document.getElementById('compile-btn');
+      var feedbackEl = document.getElementById('compile-feedback');
+
+      function renderSem(semKey) {
+        currentSem = semKey;
+        var s = semState[semKey];
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-sem') === semKey;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.className = active
+            ? 'sem-tab bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change'
+            : 'sem-tab text-light-on-surface-variant hover:text-light-on-surface rounded-sm py-gutter-sm px-gutter-sm text-center transition-colors duration-state-change ease-state-change';
+          if (active) panel.setAttribute('aria-labelledby', t.id);
+        });
+
+        var badge = document.getElementById('syl-status-badge');
+        badge.className = 'inline-flex items-center gap-gutter-xs rounded-sm px-gutter-sm py-gutter-xs ' + s.badgeClass;
+        document.getElementById('syl-status-text').textContent = s.status;
+        document.getElementById('syl-drop-title').textContent = s.dropTitle;
+
+        var fileCard = document.getElementById('syl-file-card');
+        if (s.hasFile) {
+          fileCard.hidden = false;
+          document.getElementById('syl-file-name').textContent = s.fileName;
+          document.getElementById('syl-file-meta').textContent = s.fileMeta;
+          var pillsEl = document.getElementById('syl-unit-pills');
+          pillsEl.innerHTML = '';
+          s.units.forEach(function (u) {
+            var span = document.createElement('span');
+            span.setAttribute('data-design-text-token', 'label-sm');
+            span.className = 'font-mono text-mono-sm bg-light-surface-container text-light-on-surface rounded-sm px-gutter-sm py-gutter-xs';
+            span.textContent = u;
+            pillsEl.appendChild(span);
+          });
+        } else {
+          fileCard.hidden = true;
+        }
+
+        document.getElementById('tt-sheet-meta').textContent = s.ttMeta;
+        document.getElementById('compile-btn-label').textContent = s.cta;
+        compileBtn.disabled = s.disabled;
+        feedbackEl.hidden = true;
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          renderSem(t.getAttribute('data-sem'));
+        });
+      });
+
+      document.getElementById('syllabus-file-input').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        semState[currentSem] = {
+          status: 'Ready',
+          badgeClass: 'bg-light-secondary-container text-light-on-secondary-container',
+          dropTitle: 'Replace Syllabus File',
+          hasFile: true,
+          fileName: file.name,
+          fileMeta: '5 Units · 26 Topics · 48 Hrs',
+          units: ['U1: Core (10h)', 'U2: Methods (10h)', 'U3: Lab (12h)'],
+          ttMeta: semState[currentSem].ttMeta,
+          cta: 'Generate ' + currentSem.toUpperCase().replace('SEM', 'Sem ') + ' Plan (.xlsx)',
+          disabled: false
+        };
+        renderSem(currentSem);
+      });
+
+      document.getElementById('syl-remove-btn').addEventListener('click', function () {
+        semState[currentSem].hasFile = false;
+        semState[currentSem].status = 'Missing';
+        semState[currentSem].badgeClass = 'bg-light-error-container text-light-on-error-container';
+        semState[currentSem].dropTitle = 'Upload Syllabus File';
+        semState[currentSem].cta = 'Upload Syllabus to Generate';
+        semState[currentSem].disabled = true;
+        renderSem(currentSem);
+      });
+
+      document.getElementById('leave-file-input').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        document.getElementById('cal-file-name').textContent = file.name;
+        document.getElementById('cal-file-meta').textContent = 'Updated · 14 excluded dates';
+      });
+
+      document.getElementById('add-leave-toggle').addEventListener('click', function () {
+        var form = document.getElementById('add-leave-form');
+        form.hidden = !form.hidden;
+      });
+
+      document.getElementById('confirm-leave-btn').addEventListener('click', function () {
+        var val = document.getElementById('leave-date-input').value;
+        if (!val) return;
+        var li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-gutter-sm';
+        li.innerHTML = '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + val + '</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Faculty Leave</span>';
+        document.getElementById('leave-dates-list').appendChild(li);
+        document.getElementById('add-leave-form').hidden = true;
+      });
+
+      compileBtn.addEventListener('click', function () {
+        if (!compileBtn.disabled) {
+          feedbackEl.hidden = false;
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
